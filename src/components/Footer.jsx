@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="bg-gray-900 p-6 text-center text-white">
-      <p className="font-bold">Frank</p>
+      <p>&copy; 2026</p>
     </footer>
   )
 }
