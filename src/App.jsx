@@ -1,26 +1,27 @@
-import heroImg from './assets/hero.png'
-import './App.css'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer.jsx'
+import Header from './components/Header.jsx'
+import About from './pages/About.jsx'
+import Home from './pages/Home.jsx'
+import Resume from './pages/Resume.jsx'
+import Work from './pages/Work.jsx'
 
 function App() {
-  const yourName = 'Frank'
-  const currentYear = 2026
-  const favoriteColor = 'blue'
-
   return (
-    <div>
-      <h1>Hello, React</h1>
-      <h2>My name is {yourName}</h2>
-      <p>I’m learning React in {currentYear}.</p>
-      <p>This is my first React component!</p>
-      <h2>Things I’m excited to build with React</h2>
-      <ul>
-        <li>Interactive websites</li>
-        <li>Useful apps</li>
-        <li>Creative projects</li>
-      </ul>
-      <p>My favorite color is {favoriteColor}.</p>
-      <img src={heroImg} alt="hero" />
-    </div>
+    <HashRouter>
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+        <Header />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/resume" element={<Resume />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </HashRouter>
   )
 }
 
