@@ -9,16 +9,14 @@ import Work from './pages/Work.jsx'
 function App() {
   return (
     <HashRouter>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <div>
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/resume" element={<Resume />} />
-          </Routes>
-        </main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/resume" element={<Resume />} />
+        </Routes>
         <Footer />
       </div>
     </HashRouter>

@@ -1,8 +1,8 @@
 function Resume() {
   return (
-    <section>
-      <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Resume</h1>
-    </section>
+    <div className="p-8">
+      <h1 className="text-3xl font-bold">Resume</h1>
+    </div>
   )
 }
 

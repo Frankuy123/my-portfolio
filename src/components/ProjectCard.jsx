@@ -1,57 +1,21 @@
-function ProjectCard({ title, date, description, image, link, repo }) {
+function ProjectCard(props) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-      {image ? (
+    <div className="rounded-lg bg-white p-4 shadow">
+      {props.image && (
         <img
-          alt={`${title} project preview`}
-          className="aspect-video w-full object-cover"
-          loading="lazy"
-          src={image}
+          src={props.image}
+          alt={props.title}
+          className="w-full rounded"
         />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="flex aspect-video items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-cyan-900"
-        >
-          <span className="rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-2xl font-black text-white backdrop-blur">
-            {title}
-          </span>
-        </div>
       )}
-      <div className="p-6">
-        {date && (
-          <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">
-            {date}
-          </p>
-        )}
-        <h2 className="mt-2 text-2xl font-bold">{title}</h2>
-        <p className="mt-3 leading-relaxed text-slate-600">{description}</p>
-        {(link || repo) && (
-          <div className="mt-5 flex flex-wrap gap-4">
-            {link && (
-              <a
-                className="font-semibold text-cyan-800 underline-offset-4 hover:underline"
-                href={link}
-                rel="noreferrer"
-                target="_blank"
-              >
-                View project
-              </a>
-            )}
-            {repo && (
-              <a
-                className="font-semibold text-slate-700 underline-offset-4 hover:underline"
-                href={repo}
-                rel="noreferrer"
-                target="_blank"
-              >
-                Source code
-              </a>
-            )}
-          </div>
-        )}
+      <h2 className="mt-3 text-xl font-bold">{props.title}</h2>
+      {props.date && <p className="text-sm text-gray-400">{props.date}</p>}
+      <p className="text-gray-600">{props.description}</p>
+      <div className="mt-2 flex gap-4">
+        {props.link && <a className="text-blue-600" href={props.link}>View project</a>}
+        {props.repo && <a className="text-gray-600" href={props.repo}>Source code</a>}
       </div>
-    </article>
+    </div>
   )
 }
 
